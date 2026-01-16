@@ -1,0 +1,1430 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.navbar {
+    display: flex;
+
+    justify-content: space-around;
+    padding: 20px 40px;
+    background-color: #fff;
+    position: relative;
+}
+
+.navbar img {
+    height: 30px;
+}
+
+.menu-ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+}
+
+.menu-ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+}
+
+.button-1 {
+    border: 1px solid black;
+    border-radius: 12px; /* Image ke mutabiq thoda zyada round */
+    cursor: pointer;
+    padding: 12px 25px;
+    background: transparent;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.button-1:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Hide Checkbox and Hamburger by default */
+#check {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background-color: black;
+    border-radius: 2px;
+}
+
+.mobile-btn {
+    display: none;
+}
+
+/* --- Responsive Media Query --- */
+@media (max-width: 992px) {
+    .hamburger {
+        display: flex; /* Mobile par hamburger dikhao */
+    }
+
+    .nav-button {
+        display: none; /* Desktop button hide karo */
+    }
+
+    .menu-ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column;
+        gap: 0;
+        max-height: 0; /* Shuru mein menu band rahega */
+        overflow: hidden;
+        transition: all 0.4s ease-in-out;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+        z-index: 100;
+    }
+
+    .menu-ul li {
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-btn {
+        display: block; /* Menu ke andar button dikhao */
+        border-bottom: none;
+    }
+
+    /* Checkbox Hack: Jab click ho to menu niche aaye */
+    #check:checked ~ .menu-ul {
+        max-height: 500px; /* Menu khulne ki height */
+        padding-bottom: 20px;
+    }
+}
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif, Arial;
+}
+
+:root {
+    --primary-lime: #B9FF66;
+    --dark-bg: #191A23;
+    --text-black: #000000;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navbar Styling --- */
+.navbar {
+    padding: 20px 0;
+    background: #fff;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-black);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    background: black;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-size: 16px;
+}
+
+.btn-outline {
+    border: 1px solid var(--text-black);
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-black);
+}
+
+#menu-toggle { display: none; }
+
+/* --- Hero Section Styling --- */
+.hero {
+    padding: 60px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text { flex: 1; }
+
+.hero-text h1 {
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    color: #333;
+    max-width: 480px;
+}
+
+.btn-dark {
+    display: inline-block;
+    background: var(--dark-bg);
+    color: white;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 992px) {
+    /* Navbar Mobile */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 100;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: black;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s ease;
+    }
+
+    #menu-toggle:checked ~ .nav-links {
+        right: 0;
+    }
+
+    .nav-actions { display: none; }
+    .mobile-only { display: block !important; margin-top: 20px; }
+    .nav-links li { margin: 15px 0; }
+
+    /* Hero Mobile */
+    .hero-container {
+        flex-direction: column;
+        text-align: left;
+    }
+
+    .hero-image {
+        order: -1; /* Image text se pehle dikhegi mobile par */
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+}
+
+.mobile-only { display: none; }
+
+/* --- Logo Section --- */
+.logo-section { padding: 40px 0; }
+
+.logo-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+}
+
+.logo-grid img { height: 35px; width: auto; }
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) {
+    /* Mobile Menu Toggle */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+    .hamburger span { width: 25px; height: 3px; background: #000; }
+
+    .nav-links {
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: auto;
+        background: #fff;
+        flex-direction: column;
+        padding: 40px 0;
+        text-align: center;
+        transition: 0.4s;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        z-index: 100;
+    }
+
+    #nav-check:checked ~ .nav-links { left: 0; }
+    .nav-btn { display: none; }
+    .mobile-only { display: block !important; }
+
+    /* Hero Responsive */
+    .hero-flex { flex-direction: column; text-align: left; }
+    .hero-image { order: -1; text-align: center; }
+    .hero-content h1 { font-size: 38px; }
+
+    /* Logos Responsive */
+    .logo-grid { justify-content: center; }
+}
+
+.mobile-only { display: none; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Services Intro Section */
+.services-intro {
+    padding: 60px 0;
+}
+
+.services-intro .container {
+    display: flex;
+    align-items: center; /* Vertical alignment */
+    gap: 40px; /* Space between label and text */
+}
+
+/* The Lime Green Box */
+.service-label h2 {
+    background-color: #B9FF66; /* Exact Lime Green Color */
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 40px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Description Text */
+.service-text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    max-width: 580px; /* Text ki width control karne ke liye */
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+    .services-intro .container {
+        flex-direction: column; /* Mobile par upar neeche dikhega */
+        align-items: flex-start; /* Left align on mobile */
+        gap: 20px;
+    }
+
+    .service-label h2 {
+        font-size: 32px; /* Choti screen par size kam */
+    }
+
+    .service-text {
+        font-size: 16px;
+    }
+}
+
+
+/* Container & Basics for 4 cards */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Desktop: 2 columns */
+    gap: 30px;
+}
+
+/* Base Card Styling */
+.service-card {
+    border: 1px solid #191a23;
+    border-bottom: 6px solid #191a23; /* Thick bottom border for style */
+    border-radius: 40px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 280px;
+}
+
+/* Card Background Variants */
+.card-grey { background-color: #f3f3f3; }
+.card-lime { background-color: #b9ff66; }
+.card-dark { background-color: #191a23; }
+
+/* Title Styling with Backgrounds */
+.card-content h3 {
+    font-size: 26px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 80px;
+    line-height: 1.2;
+}
+
+.bg-lime { background-color: #b9ff66; }
+.bg-white { background-color: #ffffff; }
+
+/* Learn More Link */
+.learn-more {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.arrow-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #191a23;
+    color: #b9ff66;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Dark Card Specific Styles */
+.arrow-icon.light { background-color: #fff; color: #191a23; }
+.text.light { color: #fff; }
+.text { color: #000; }
+
+/* Image Styling */
+.card-img img {
+    max-width: 180px;
+    height: auto;
+}
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* Mobile: 1 column */
+    }
+
+    .service-card {
+        padding: 30px;
+        flex-direction: column; /* Stack image and text if needed */
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .card-img {
+        align-self: flex-end;
+        margin-top: -40px;
+    }
+}
+
+
+/* Container sizing */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+   
+}
+
+.cta-section {
+    padding: 60px 0;
+}
+
+/* Main Grey Box */
+.cta-box {
+    background-color: #f3f3f3; /* Light grey background */
+    border-radius: 45px; /* Large rounded corners */
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Left Content Styling */
+.cta-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.cta-content h3 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.cta-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+/* Button Styling */
+.btn-dark {
+    display: inline-block;
+    background-color: #191a23; /* Dark/Black color */
+    color: #ffffff;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 14px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.btn-dark:hover {
+    background-color: #333;
+}
+
+/* Right Illustration Styling */
+.cta-illustration {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cta-illustration img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 992px) {
+    .cta-box {
+        flex-direction: column; /* Stack vertically on mobile */
+        text-align: left;
+        padding: 40px 30px;
+    }
+
+    .cta-content {
+        max-width: 100%;
+    }
+
+    .cta-illustration {
+        display: none; /* Mobile par aksar illustration hide kar di jati hai space bachane ke liye */
+    }
+
+    .cta-content h3 {
+        font-size: 26px;
+    }
+
+    .btn-dark {
+        width: 100%; /* Mobile par button full width */
+        text-align: center;
+    }
+}
+
+
+/* Styling variables for consistency */
+:root {
+    --lime-green: #B9FF66; /* Image se match kiya gaya color */
+    --black-text: #000000;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.case-studies-header {
+    padding: 60px 0 30px 0;
+}
+
+.header-flex {
+    display: flex;
+    align-items: center; /* Heading aur text ko vertically center karne ke liye */
+    gap: 40px; /* Beech ka fasla */
+}
+
+/* Heading Box Styling */
+.case-label h2 {
+    background-color: var(--lime-green);
+    color: var(--black-text);
+    padding: 5px 15px;
+    border-radius: 10px; /* Rounded corners jaisa image mein hai */
+    font-size: 38px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap; /* Text ko ek hi line mein rakhne ke liye */
+}
+
+/* Description Text Styling */
+.case-description {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--black-text);
+    max-width: 600px;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column; /* Mobile par upar neeche dikhega */
+        align-items: flex-start; /* Left aligned layout */
+        gap: 20px;
+    }
+
+    .case-label h2 {
+        font-size: 30px; /* Mobile par heading choti kar di */
+    }
+
+    .case-description {
+        font-size: 16px;
+        text-align: left;
+    }
+}
+
+
+/* Container setup */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.case-studies-data {
+    padding: 40px 0;
+}
+
+/* Black Background Card */
+.black-card {
+    background-color: #191a23; /* Dark background as per image */
+    border-radius: 45px; /* Large rounded corners */
+    display: flex;
+    padding: 60px;
+    gap: 0;
+}
+
+/* Individual Columns */
+.case-col {
+    flex: 1;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Vertical lines between columns */
+.case-col:not(:last-child) {
+    border-right: 1px solid #ffffff; /* White separator line */
+}
+
+/* Text Styling */
+.case-col p {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Lime Green Link */
+.learn-more-lime {
+    color: #B9FF66; /* Specific Lime Green Color */
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.learn-more-lime:hover {
+    opacity: 0.8;
+}
+
+.learn-more-lime .arrow {
+    font-size: 22px;
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 992px) {
+    .black-card {
+        flex-direction: column; /* Mobile par upar neeche dikhega */
+        padding: 40px 20px;
+        border-radius: 30px;
+    }
+
+    .case-col {
+        padding: 30px 0;
+        border-right: none !important; /* Mobile par vertical line hat jaye */
+    }
+
+    /* Mobile par line niche ki taraf (horizontal) */
+    .case-col:not(:last-child) {
+        border-bottom: 1px solid #ffffff; 
+    }
+
+    .case-col p {
+        font-size: 15px;
+    }
+}
+
+
+
+/* Container logic */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.process-intro {
+    padding: 60px 0 20px 0;
+}
+
+.process-flex {
+    display: flex;
+    align-items: center; /* Heading aur text ko center mein rakhne ke liye */
+    gap: 40px; /* Beech ka gap */
+}
+
+/* Heading Box Styling */
+.process-label h2 {
+    background-color: #B9FF66; /* Specific Lime Green Color */
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 10px; /* Rounded corners jaisa image mein hai */
+    font-size: 40px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Description text styling */
+.process-text {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #000;
+    max-width: 300px; /* Text ki width control karne ke liye */
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 768px) {
+    .process-flex {
+        flex-direction: column; /* Mobile par upar neeche dikhega */
+        align-items: flex-start; /* Left side par alignment */
+        gap: 20px;
+    }
+
+    .process-label h2 {
+        font-size: 32px; /* Choti screen par heading size kam */
+        white-space: normal; /* Mobile par text wrap ho sake */
+    }
+
+    .process-text {
+        font-size: 16px;
+        max-width: 100%;
+    }
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.step-item {
+    background-color: #F3F3F3; /* Grey for closed steps */
+    border: 1px solid #191A23;
+    border-bottom: 5px solid #191A23; /* Dark shadow effect */
+    border-radius: 40px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.step-item input[type="checkbox"] {
+    display: none;
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    cursor: pointer;
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.step-number {
+    font-size: 50px;
+    font-weight: bold;
+}
+
+.step-name {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Plus/Minus Icon Box */
+.step-icon {
+    width: 50px;
+    height: 50px;
+    background: #F3F3F3;
+    border: 1px solid #191A23;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.step-icon::before {
+    content: '+'; /* Default icon */
+}
+
+/* Expansion Content */
+.step-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 50px;
+    transition: max-height 0.4s ease-out;
+}
+
+.step-content hr {
+    border: 0;
+    border-top: 1px solid #000;
+    margin-bottom: 25px;
+}
+
+.step-content p {
+    padding-bottom: 35px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Active State Styles */
+.step-item input:checked + .step-header {
+    background-color: #B9FF66; /* Lime green when open */
+}
+
+.step-item input:checked ~ .step-content {
+    max-height: 500px; 
+    background-color: #B9FF66; /* Matching lime green background */
+}
+
+.step-item input:checked ~ .step-header .step-icon::before {
+    content: '-'; /* Changes to minus when open */
+}
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 768px) {
+    .step-header { padding: 20px; }
+    .step-number { font-size: 30px; }
+    .step-name { font-size: 18px; }
+    .step-content { padding: 0 20px; }
+    .step-icon { width: 35px; height: 35px; font-size: 20px; }
+    .step-item { border-radius: 25px; }
+}
+
+
+/* Container for alignment */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.team-header {
+    padding: 60px 0 30px 0;
+}
+
+.header-wrapper {
+    display: flex;
+    align-items: center; /* Vertically center content */
+    gap: 40px; /* Space between badge and text */
+}
+
+/* The Lime Green Badge */
+.title-badge h2 {
+    background-color: #B9FF66; /* Exact brand color */
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 40px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Paragraph styling */
+.header-desc {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    max-width: 500px; /* Text ki width control karne ke liye */
+}
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 768px) {
+    .header-wrapper {
+        flex-direction: column; /* Mobile par upar neeche ho jayega */
+        align-items: flex-start; /* Left side alignment */
+        gap: 20px;
+    }
+
+    .title-badge h2 {
+        font-size: 32px; /* Smaller font for mobile */
+    }
+
+    .header-desc {
+        font-size: 16px;
+        max-width: 100%;
+    }
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.team-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Desktop: 3 Columns */
+    gap: 30px;
+}
+
+/* Individual Card Styling */
+.member-card {
+    border: 1px solid #191A23;
+    border-bottom: 5px solid #191A23; /* Dark shadow effect */
+    border-radius: 40px;
+    padding: 35px;
+    background-color: #fff;
+}
+
+/* Top Section (Image + Name + Icon) */
+.card-top {
+    display: flex;
+    position: relative;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.member-img img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Image round jaisa screenshot mein hai */
+    object-fit: cover;
+}
+
+.member-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.member-info p {
+    font-size: 16px;
+    color: #000;
+}
+
+/* LinkedIn Icon Styling */
+.linkedin-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #000;
+    color: #B9FF66; /* Lime Green icon */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Separator and Bio */
+hr {
+    border: 0;
+    border-top: 1px solid #191A23;
+    margin-bottom: 25px;
+}
+
+.card-bio p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* See All Team Button */
+.team-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+.btn-see-all {
+    background-color: #191A23;
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 992px) {
+    .team-wrapper {
+        grid-template-columns: repeat(2, 1fr); /* Tablets: 2 Columns */
+    }
+}
+
+@media (max-width: 768px) {
+    .team-wrapper {
+        grid-template-columns: 1fr; /* Mobile: 1 Column */
+    }
+    
+    .team-footer {
+        justify-content: center; /* Mobile par button center mein */
+    }
+}
+
+
+/* Container for alignment */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.testimonials-header {
+    padding: 60px 0 40px 0;
+}
+
+.t-header-flex {
+    display: flex;
+    align-items: center; /* Vertically alignment */
+    gap: 40px; /* Badge aur text ke beech ka fasla */
+}
+
+/* Badge Styling */
+.t-badge h2 {
+    background-color: #B9FF66; /* Specific brand lime green */
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 40px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Description Styling */
+.t-description {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    max-width: 500px; /* Text ki width control karne ke liye */
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 768px) {
+    .t-header-flex {
+        flex-direction: column; /* Mobile par upar neeche ho jayega */
+        align-items: flex-start; /* Left side alignment */
+        gap: 20px;
+    }
+
+    .t-badge h2 {
+        font-size: 32px; /* Choti screens par font size kam */
+    }
+
+    .t-description {
+        font-size: 16px;
+        max-width: 100%;
+    }
+}
+
+
+.dark-bg {
+    background-color: #191A23; /* Dark background */
+    border-radius: 40px;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.slider-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    gap: 40px;
+}
+
+.testimonial-card {
+    min-width: 600px; /* Desktop width */
+    color: #fff;
+}
+
+/* Speech Bubble Design */
+.bubble {
+    border: 1px solid #B9FF66; /* Lime border */
+    padding: 40px;
+    border-radius: 40px;
+    position: relative;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50px;
+    width: 30px;
+    height: 30px;
+    background: #191A23;
+    border-right: 1px solid #B9FF66;
+    border-bottom: 1px solid #B9FF66;
+    transform: rotate(45deg);
+}
+
+.client-info {
+    padding-left: 60px;
+}
+
+.lime-text { color: #B9FF66; margin: 0; }
+.client-info p { margin: 5px 0 0 0; }
+
+/* Controls */
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.arrow {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.dots { display: flex; gap: 10px; }
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.dot.active { background: #B9FF66; } /* Active star/dot */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .testimonial-card { min-width: 100%; }
+    .bubble { padding: 25px; font-size: 16px; }
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* Header Styling */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.badge-lime {
+    background-color: #B9FF66; /* Lime Green */
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+
+/* Container Background */
+.contact-wrapper {
+    background-color: #F3F3F3;
+    border-radius: 40px;
+    padding: 60px;
+    display: flex;
+    position: relative;
+    overflow: hidden; /* Image bahar na nikle */
+    margin-top: 40px;
+}
+
+.contact-form {
+    flex: 1;
+    max-width: 500px;
+    z-index: 2;
+}
+
+/* Radio Buttons */
+.radio-group {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+input[type="radio"] {
+    accent-color: #B9FF66; /* Brand Lime Green */
+    transform: scale(1.5);
+}
+
+/* Inputs styling */
+.input-box {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+.input-box label { margin-bottom: 10px; font-weight: 500; }
+.input-box input, .input-box textarea {
+    padding: 18px;
+    border: 1px solid #000;
+    border-radius: 14px;
+    font-size: 16px;
+}
+
+/* Button */
+.btn-send {
+    background-color: #191A23;
+    color: #fff;
+    width: 100%;
+    padding: 20px;
+    border-radius: 14px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Graphic Positioning */
+.decoration-side {
+    position: absolute;
+    right: -100px; /* Right corner mein position karne ke liye */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    pointer-events: none; /* Mouse block na kare */
+}
+.floating-graphic { width: 100%; height: auto; }
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 992px) {
+    .decoration-side {
+        display: none; /* Mobile par image hide karna behtar hai */
+    }
+    .contact-wrapper {
+        padding: 30px;
+    }
+    .contact-form {
+        max-width: 100%;
+    }
+}
+
+
+/* Footer Styles */
+.main-footer {
+    background-color: #191A23; /* Dark Theme */
+    color: #ffffff;
+    padding: 50px 0 30px 0;
+    border-radius: 40px 40px 0 0; /* Top rounded corners */
+    margin-top: 20px; /* Aapki demand ke mutabiq 20px margin */
+    width: 95%; /* Responsive width */
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-inner {
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Top Section Layout */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.footer-logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+.footer-nav a { color: #fff; text-decoration: underline; margin-right: 20px; font-size: 15px; }
+
+/* Middle Section Layout */
+.footer-middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.contact-badge {
+    background-color: #B9FF66; /* Lime Green */
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.newsletter-box {
+    background-color: #292A32;
+    padding: 35px;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    max-width: 550px;
+}
+
+.newsletter-box input {
+    background: transparent;
+    border: 1px solid #fff;
+    border-radius: 12px;
+    padding: 12px 18px;
+    color: #fff;
+    flex: 1;
+}
+
+.btn-subscribe {
+    background-color: #B9FF66; /* Lime Button */
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Bottom Copyright */
+.footer-divider { border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin-bottom: 25px; }
+.bottom-flex { display: flex; gap: 35px; font-size: 14px; }
+
+/* --- Media Query for Mobile/Tablet --- */
+@media (max-width: 992px) {
+    .footer-top, .footer-middle {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-nav { margin: 25px 0; }
+    
+    .newsletter-box {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .bottom-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+}
